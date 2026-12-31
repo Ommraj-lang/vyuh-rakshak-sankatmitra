@@ -1,0 +1,144 @@
+{
+  "scenario_id": "demo_90s",
+  "title": "90-Second Scripted Hackathon Demo",
+  "description": "Deterministic 90-second showcase with guaranteed scarce-resource conflict resolution (t=0s), congestion spike (t=10s), road block re-routing (t=18s), agent failure reassignment (t=32s), hospital surge diversion (t=45s), and critical secondary incident (t=58s).",
+  "default_seed": 42,
+  "max_sim_time_s": 90,
+  "tick_s": 1,
+  "drone_cruise_speed_mps": 24.0,
+  "nodes": [
+    { "node_id": "N1", "x": 12, "y": 18, "zone": "north", "label": "Command Depot", "is_depot": true },
+    { "node_id": "N2", "x": 48, "y": 16, "zone": "north", "label": "North Hospital", "is_hospital": true },
+    { "node_id": "N3", "x": 84, "y": 20, "zone": "east", "label": "Tech Hub" },
+    { "node_id": "N4", "x": 16, "y": 50, "zone": "west", "label": "Old Quarter" },
+    { "node_id": "N5", "x": 50, "y": 50, "zone": "central", "label": "Central Square" },
+    { "node_id": "N6", "x": 82, "y": 50, "zone": "east", "label": "Industrial Gate" },
+    { "node_id": "N7", "x": 18, "y": 82, "zone": "south", "label": "South Depot", "is_depot": true },
+    { "node_id": "N8", "x": 52, "y": 82, "zone": "south", "label": "Metro Trauma", "is_hospital": true },
+    { "node_id": "N9", "x": 84, "y": 82, "zone": "south", "label": "River Crossing" }
+  ],
+  "edges": [
+    { "edge_id": "E1", "from_node": "N1", "to_node": "N2", "distance_m": 420, "base_speed_mps": 15 },
+    { "edge_id": "E2", "from_node": "N2", "to_node": "N3", "distance_m": 450, "base_speed_mps": 15 },
+    { "edge_id": "E3", "from_node": "N1", "to_node": "N4", "distance_m": 400, "base_speed_mps": 14 },
+    { "edge_id": "E4", "from_node": "N2", "to_node": "N5", "distance_m": 420, "base_speed_mps": 13 },
+    { "edge_id": "E5", "from_node": "N3", "to_node": "N6", "distance_m": 420, "base_speed_mps": 14 },
+    { "edge_id": "E6", "from_node": "N4", "to_node": "N5", "distance_m": 430, "base_speed_mps": 14 },
+    { "edge_id": "E7", "from_node": "N5", "to_node": "N6", "distance_m": 440, "base_speed_mps": 14 },
+    { "edge_id": "E8", "from_node": "N4", "to_node": "N7", "distance_m": 430, "base_speed_mps": 13 },
+    { "edge_id": "E9", "from_node": "N5", "to_node": "N8", "distance_m": 440, "base_speed_mps": 13 },
+    { "edge_id": "E10", "from_node": "N6", "to_node": "N9", "distance_m": 430, "base_speed_mps": 14 },
+    { "edge_id": "E11", "from_node": "N7", "to_node": "N8", "distance_m": 440, "base_speed_mps": 14 },
+    { "edge_id": "E12", "from_node": "N8", "to_node": "N9", "distance_m": 440, "base_speed_mps": 14 }
+  ],
+  "hospitals": [
+    {
+      "hospital_id": "hosp-north",
+      "name": "North Hospital",
+      "node_id": "N2",
+      "total_beds": 6,
+      "occupied_beds": 4,
+      "reserved_beds": 0,
+      "icu_beds_available": 1,
+      "divert_active": false,
+      "intake_rate_per_min": 0.5
+    },
+    {
+      "hospital_id": "hosp-metro",
+      "name": "Metro Trauma",
+      "node_id": "N8",
+      "total_beds": 14,
+      "occupied_beds": 5,
+      "reserved_beds": 0,
+      "icu_beds_available": 4,
+      "divert_active": false,
+      "intake_rate_per_min": 0.8
+    }
+  ],
+  "agents": [
+    { "agent_id": "amb-01", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N2", "speed_factor": 1.2 },
+    { "agent_id": "amb-02", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N8", "speed_factor": 1.15 },
+    { "agent_id": "fir-01", "agent_type": "fire", "capabilities": ["fire_suppression", "extrication"], "current_node": "N1", "speed_factor": 1.2 },
+    { "agent_id": "fir-02", "agent_type": "fire", "capabilities": ["fire_suppression"], "current_node": "N7", "speed_factor": 1.2 },
+    { "agent_id": "drn-01", "agent_type": "drone", "capabilities": ["recon", "aerial_relay"], "current_node": "N1", "speed_factor": 1.3 },
+    { "agent_id": "res-01", "agent_type": "rescue_team", "capabilities": ["search_rescue", "extrication"], "current_node": "N4", "speed_factor": 1.2 },
+    { "agent_id": "pol-01", "agent_type": "police", "capabilities": ["traffic_control", "perimeter"], "current_node": "N3", "speed_factor": 1.2 },
+    { "agent_id": "sup-01", "agent_type": "supply", "capabilities": ["medical_supply", "shelter"], "current_node": "N7", "speed_factor": 1.15 }
+  ],
+  "incidents": [
+    {
+      "incident_id": "inc-demo-low",
+      "node_id": "N9",
+      "created_at_s": 0,
+      "severity": 1,
+      "category": "medical_emergency",
+      "required_capabilities": { "medical": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 1,
+      "sla_deadline_s": 80,
+      "service_duration_s": 8
+    },
+    {
+      "incident_id": "inc-demo-crit",
+      "node_id": "N5",
+      "created_at_s": 0,
+      "severity": 4,
+      "category": "building_collapse",
+      "required_capabilities": { "medical": 1, "fire_suppression": 1, "recon": 1, "search_rescue": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 2,
+      "sla_deadline_s": 60,
+      "service_duration_s": 8
+    }
+  ],
+  "disruptions": [
+    {
+      "disruption_id": "demo-dis-01",
+      "sim_time_s": 10,
+      "type": "CONGESTION_SPIKE",
+      "payload": { "edge_id": "E4", "multiplier": 3.2 },
+      "description": "t=10s: Sudden traffic spike on North Hospital → Central Square (E4)."
+    },
+    {
+      "disruption_id": "demo-dis-02",
+      "sim_time_s": 18,
+      "type": "EDGE_BLOCK",
+      "payload": { "edge_id": "E4" },
+      "description": "t=18s: Debris blocks E4! Ground units re-route; drone airspace unaffected."
+    },
+    {
+      "disruption_id": "demo-dis-03",
+      "sim_time_s": 32,
+      "type": "AGENT_OFFLINE",
+      "payload": { "agent_id": "fir-01" },
+      "description": "t=32s: fir-01 goes offline mid-operation; fir-02 picks up mission without reset."
+    },
+    {
+      "disruption_id": "demo-dis-04",
+      "sim_time_s": 45,
+      "type": "HOSPITAL_SURGE",
+      "payload": { "hospital_id": "hosp-north", "added_occupied_beds": 2, "divert_active": true },
+      "description": "t=45s: North Hospital surges full; ambulance diverts to Metro Trauma."
+    },
+    {
+      "disruption_id": "demo-dis-05",
+      "sim_time_s": 58,
+      "type": "NEW_INCIDENT",
+      "payload": {
+        "incident": {
+          "incident_id": "inc-demo-aftershock",
+          "node_id": "N6",
+          "created_at_s": 58,
+          "severity": 4,
+          "category": "fire",
+          "required_capabilities": { "perimeter": 1, "medical_supply": 1 },
+          "requires_hospital_bed": false,
+          "patient_count": 1,
+          "sla_deadline_s": 55,
+          "service_duration_s": 8
+        }
+      },
+      "description": "t=58s: Secondary industrial fire injected; auction assigns scarce fleet."
+    }
+  ]
+}

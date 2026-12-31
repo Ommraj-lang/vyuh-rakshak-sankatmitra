@@ -1,0 +1,149 @@
+{
+  "scenario_id": "flood_hospital_surge",
+  "title": "Flood Corridor & Hospital Surge",
+  "description": "Heavy flooding blocks riverfront arterial roads while a mass-casualty surge diverts the primary hospital. Tests incremental re-routing, bed reservation release/diversion, and supply/rescue coordination.",
+  "default_seed": 101,
+  "max_sim_time_s": 500,
+  "tick_s": 1,
+  "drone_cruise_speed_mps": 22.0,
+  "nodes": [
+    { "node_id": "N1", "x": 10, "y": 20, "zone": "north", "label": "North Depot", "is_depot": true },
+    { "node_id": "N2", "x": 40, "y": 15, "zone": "north", "label": "City General", "is_hospital": true },
+    { "node_id": "N3", "x": 75, "y": 20, "zone": "east", "label": "East Junction" },
+    { "node_id": "N4", "x": 20, "y": 50, "zone": "west", "label": "West Market" },
+    { "node_id": "N5", "x": 50, "y": 48, "zone": "central", "label": "Central Plaza" },
+    { "node_id": "N6", "x": 82, "y": 52, "zone": "east", "label": "Riverbank East" },
+    { "node_id": "N7", "x": 18, "y": 82, "zone": "south", "label": "Lowland Ward" },
+    { "node_id": "N8", "x": 52, "y": 84, "zone": "south", "label": "Floodgate Bridge" },
+    { "node_id": "N9", "x": 85, "y": 80, "zone": "south", "label": "Metro Trauma", "is_hospital": true }
+  ],
+  "edges": [
+    { "edge_id": "E1", "from_node": "N1", "to_node": "N2", "distance_m": 600, "base_speed_mps": 14 },
+    { "edge_id": "E2", "from_node": "N2", "to_node": "N3", "distance_m": 680, "base_speed_mps": 14 },
+    { "edge_id": "E3", "from_node": "N1", "to_node": "N4", "distance_m": 580, "base_speed_mps": 12 },
+    { "edge_id": "E4", "from_node": "N2", "to_node": "N5", "distance_m": 620, "base_speed_mps": 12 },
+    { "edge_id": "E5", "from_node": "N3", "to_node": "N6", "distance_m": 620, "base_speed_mps": 12 },
+    { "edge_id": "E6", "from_node": "N4", "to_node": "N5", "distance_m": 540, "base_speed_mps": 12 },
+    { "edge_id": "E7", "from_node": "N5", "to_node": "N6", "distance_m": 600, "base_speed_mps": 12 },
+    { "edge_id": "E8", "from_node": "N4", "to_node": "N7", "distance_m": 640, "base_speed_mps": 11 },
+    { "edge_id": "E9", "from_node": "N5", "to_node": "N8", "distance_m": 700, "base_speed_mps": 11 },
+    { "edge_id": "E10", "from_node": "N6", "to_node": "N9", "distance_m": 580, "base_speed_mps": 12 },
+    { "edge_id": "E11", "from_node": "N7", "to_node": "N8", "distance_m": 650, "base_speed_mps": 10 },
+    { "edge_id": "E12", "from_node": "N8", "to_node": "N9", "distance_m": 660, "base_speed_mps": 11 }
+  ],
+  "hospitals": [
+    {
+      "hospital_id": "hosp-city-gen",
+      "name": "City General Hospital",
+      "node_id": "N2",
+      "total_beds": 10,
+      "occupied_beds": 8,
+      "reserved_beds": 0,
+      "icu_beds_available": 2,
+      "divert_active": false,
+      "intake_rate_per_min": 0.5
+    },
+    {
+      "hospital_id": "hosp-metro-trauma",
+      "name": "Metro Trauma Center",
+      "node_id": "N9",
+      "total_beds": 18,
+      "occupied_beds": 9,
+      "reserved_beds": 0,
+      "icu_beds_available": 5,
+      "divert_active": false,
+      "intake_rate_per_min": 0.8
+    }
+  ],
+  "agents": [
+    { "agent_id": "amb-01", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N2", "speed_factor": 1.1 },
+    { "agent_id": "amb-02", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N5", "speed_factor": 1.0 },
+    { "agent_id": "amb-03", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N9", "speed_factor": 1.0 },
+    { "agent_id": "res-01", "agent_type": "rescue_team", "capabilities": ["search_rescue", "extrication"], "current_node": "N1", "speed_factor": 0.95 },
+    { "agent_id": "sup-01", "agent_type": "supply", "capabilities": ["medical_supply", "water_power"], "current_node": "N1", "speed_factor": 0.9 },
+    { "agent_id": "drn-01", "agent_type": "drone", "capabilities": ["recon", "aerial_relay"], "current_node": "N3", "speed_factor": 1.2 },
+    { "agent_id": "pol-01", "agent_type": "police", "capabilities": ["traffic_control", "perimeter"], "current_node": "N4", "speed_factor": 1.15 },
+    { "agent_id": "fir-01", "agent_type": "fire", "capabilities": ["fire_suppression", "extrication"], "current_node": "N6", "speed_factor": 0.95 }
+  ],
+  "incidents": [
+    {
+      "incident_id": "inc-flood-01",
+      "node_id": "N7",
+      "created_at_s": 0,
+      "severity": 3,
+      "category": "flood_isolation",
+      "required_capabilities": { "search_rescue": 1, "water_power": 1 },
+      "requires_hospital_bed": false,
+      "patient_count": 2,
+      "sla_deadline_s": 180,
+      "service_duration_s": 25
+    },
+    {
+      "incident_id": "inc-med-02",
+      "node_id": "N8",
+      "created_at_s": 5,
+      "severity": 4,
+      "category": "medical_emergency",
+      "required_capabilities": { "medical": 1, "recon": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 2,
+      "sla_deadline_s": 120,
+      "service_duration_s": 20
+    },
+    {
+      "incident_id": "inc-evac-03",
+      "node_id": "N6",
+      "created_at_s": 20,
+      "severity": 2,
+      "category": "medical_emergency",
+      "required_capabilities": { "medical": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 1,
+      "sla_deadline_s": 180,
+      "service_duration_s": 15
+    }
+  ],
+  "disruptions": [
+    {
+      "disruption_id": "dis-01",
+      "sim_time_s": 18,
+      "type": "EDGE_BLOCK",
+      "payload": { "edge_id": "E9" },
+      "description": "Floodgate Bridge approach submerged; Central-to-South arterial blocked."
+    },
+    {
+      "disruption_id": "dis-02",
+      "sim_time_s": 28,
+      "type": "HOSPITAL_SURGE",
+      "payload": { "hospital_id": "hosp-city-gen", "added_occupied_beds": 2, "divert_active": true },
+      "description": "City General ICU surge triggers mandatory diversion to Metro Trauma."
+    },
+    {
+      "disruption_id": "dis-03",
+      "sim_time_s": 35,
+      "type": "CONGESTION_SPIKE",
+      "payload": { "edge_id": "E8", "multiplier": 2.8 },
+      "description": "Evacuation traffic spike along West Market to Lowland Ward."
+    },
+    {
+      "disruption_id": "dis-04",
+      "sim_time_s": 55,
+      "type": "NEW_INCIDENT",
+      "payload": {
+        "incident": {
+          "incident_id": "inc-surge-04",
+          "node_id": "N4",
+          "created_at_s": 55,
+          "severity": 4,
+          "category": "medical_emergency",
+          "required_capabilities": { "medical": 1 },
+          "requires_hospital_bed": true,
+          "patient_count": 1,
+          "sla_deadline_s": 110,
+          "service_duration_s": 18
+        }
+      },
+      "description": "Secondary cardiac emergency near West Market shelter."
+    }
+  ]
+}

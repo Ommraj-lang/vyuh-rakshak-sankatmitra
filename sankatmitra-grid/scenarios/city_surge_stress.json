@@ -1,0 +1,306 @@
+{
+  "scenario_id": "city_surge_stress",
+  "title": "City Surge Stress Test (20 Nodes, 16 Agents)",
+  "description": "High-contention urban stress scenario with 20 nodes, 31 bidirectional corridors, 4 constrained hospitals, 16 heterogeneous agents, overlapping critical/minor incident bursts, multiple road closures, congestion spikes, agent failures, and hospital surges.",
+  "default_seed": 707,
+  "max_sim_time_s": 600,
+  "tick_s": 1,
+  "drone_cruise_speed_mps": 24.0,
+  "nodes": [
+    { "node_id": "N1", "x": 10, "y": 12, "zone": "nw", "label": "NW Depot", "is_depot": true },
+    { "node_id": "N2", "x": 30, "y": 12, "zone": "north", "label": "Harbor View" },
+    { "node_id": "N3", "x": 50, "y": 12, "zone": "north", "label": "North Medical", "is_hospital": true },
+    { "node_id": "N4", "x": 70, "y": 12, "zone": "north", "label": "University" },
+    { "node_id": "N5", "x": 90, "y": 12, "zone": "ne", "label": "NE Depot", "is_depot": true },
+
+    { "node_id": "N6", "x": 10, "y": 38, "zone": "west", "label": "West Hospital", "is_hospital": true },
+    { "node_id": "N7", "x": 30, "y": 38, "zone": "west", "label": "Civic Square" },
+    { "node_id": "N8", "x": 50, "y": 38, "zone": "central", "label": "Central Hub" },
+    { "node_id": "N9", "x": 70, "y": 38, "zone": "east", "label": "Market East" },
+    { "node_id": "N10", "x": 90, "y": 38, "zone": "east", "label": "East Trauma", "is_hospital": true },
+
+    { "node_id": "N11", "x": 10, "y": 64, "zone": "west", "label": "Mill District" },
+    { "node_id": "N12", "x": 30, "y": 64, "zone": "central", "label": "Rail Yard" },
+    { "node_id": "N13", "x": 50, "y": 64, "zone": "central", "label": "Old Town" },
+    { "node_id": "N14", "x": 70, "y": 64, "zone": "east", "label": "Power Plant" },
+    { "node_id": "N15", "x": 90, "y": 64, "zone": "east", "label": "Port Gate" },
+
+    { "node_id": "N16", "x": 10, "y": 88, "zone": "sw", "label": "SW Depot", "is_depot": true },
+    { "node_id": "N17", "x": 30, "y": 88, "zone": "south", "label": "South Ward" },
+    { "node_id": "N18", "x": 50, "y": 88, "zone": "south", "label": "South General", "is_hospital": true },
+    { "node_id": "N19", "x": 70, "y": 88, "zone": "south", "label": "Docklands" },
+    { "node_id": "N20", "x": 90, "y": 88, "zone": "se", "label": "SE Depot", "is_depot": true }
+  ],
+  "edges": [
+    { "edge_id": "E1", "from_node": "N1", "to_node": "N2", "distance_m": 480, "base_speed_mps": 13 },
+    { "edge_id": "E2", "from_node": "N2", "to_node": "N3", "distance_m": 490, "base_speed_mps": 14 },
+    { "edge_id": "E3", "from_node": "N3", "to_node": "N4", "distance_m": 480, "base_speed_mps": 14 },
+    { "edge_id": "E4", "from_node": "N4", "to_node": "N5", "distance_m": 500, "base_speed_mps": 13 },
+
+    { "edge_id": "E5", "from_node": "N6", "to_node": "N7", "distance_m": 470, "base_speed_mps": 13 },
+    { "edge_id": "E6", "from_node": "N7", "to_node": "N8", "distance_m": 460, "base_speed_mps": 12 },
+    { "edge_id": "E7", "from_node": "N8", "to_node": "N9", "distance_m": 460, "base_speed_mps": 12 },
+    { "edge_id": "E8", "from_node": "N9", "to_node": "N10", "distance_m": 480, "base_speed_mps": 13 },
+
+    { "edge_id": "E9", "from_node": "N11", "to_node": "N12", "distance_m": 500, "base_speed_mps": 12 },
+    { "edge_id": "E10", "from_node": "N12", "to_node": "N13", "distance_m": 480, "base_speed_mps": 12 },
+    { "edge_id": "E11", "from_node": "N13", "to_node": "N14", "distance_m": 490, "base_speed_mps": 12 },
+    { "edge_id": "E12", "from_node": "N14", "to_node": "N15", "distance_m": 510, "base_speed_mps": 12 },
+
+    { "edge_id": "E13", "from_node": "N16", "to_node": "N17", "distance_m": 490, "base_speed_mps": 13 },
+    { "edge_id": "E14", "from_node": "N17", "to_node": "N18", "distance_m": 480, "base_speed_mps": 13 },
+    { "edge_id": "E15", "from_node": "N18", "to_node": "N19", "distance_m": 490, "base_speed_mps": 13 },
+    { "edge_id": "E16", "from_node": "N19", "to_node": "N20", "distance_m": 500, "base_speed_mps": 13 },
+
+    { "edge_id": "E17", "from_node": "N1", "to_node": "N6", "distance_m": 520, "base_speed_mps": 13 },
+    { "edge_id": "E18", "from_node": "N6", "to_node": "N11", "distance_m": 530, "base_speed_mps": 12 },
+    { "edge_id": "E19", "from_node": "N11", "to_node": "N16", "distance_m": 520, "base_speed_mps": 13 },
+
+    { "edge_id": "E20", "from_node": "N2", "to_node": "N7", "distance_m": 510, "base_speed_mps": 12 },
+    { "edge_id": "E21", "from_node": "N7", "to_node": "N12", "distance_m": 510, "base_speed_mps": 11 },
+    { "edge_id": "E22", "from_node": "N12", "to_node": "N17", "distance_m": 520, "base_speed_mps": 12 },
+
+    { "edge_id": "E23", "from_node": "N3", "to_node": "N8", "distance_m": 500, "base_speed_mps": 13 },
+    { "edge_id": "E24", "from_node": "N8", "to_node": "N13", "distance_m": 500, "base_speed_mps": 11 },
+    { "edge_id": "E25", "from_node": "N13", "to_node": "N18", "distance_m": 510, "base_speed_mps": 12 },
+
+    { "edge_id": "E26", "from_node": "N4", "to_node": "N9", "distance_m": 510, "base_speed_mps": 12 },
+    { "edge_id": "E27", "from_node": "N9", "to_node": "N14", "distance_m": 520, "base_speed_mps": 11 },
+    { "edge_id": "E28", "from_node": "N14", "to_node": "N19", "distance_m": 510, "base_speed_mps": 12 },
+
+    { "edge_id": "E29", "from_node": "N5", "to_node": "N10", "distance_m": 520, "base_speed_mps": 13 },
+    { "edge_id": "E30", "from_node": "N10", "to_node": "N15", "distance_m": 530, "base_speed_mps": 12 },
+    { "edge_id": "E31", "from_node": "N15", "to_node": "N20", "distance_m": 520, "base_speed_mps": 13 }
+  ],
+  "hospitals": [
+    {
+      "hospital_id": "hosp-north",
+      "name": "North Medical",
+      "node_id": "N3",
+      "total_beds": 10,
+      "occupied_beds": 8,
+      "reserved_beds": 0,
+      "icu_beds_available": 1,
+      "divert_active": false,
+      "intake_rate_per_min": 0.4
+    },
+    {
+      "hospital_id": "hosp-west",
+      "name": "West Hospital",
+      "node_id": "N6",
+      "total_beds": 12,
+      "occupied_beds": 9,
+      "reserved_beds": 0,
+      "icu_beds_available": 2,
+      "divert_active": false,
+      "intake_rate_per_min": 0.5
+    },
+    {
+      "hospital_id": "hosp-east",
+      "name": "East Trauma",
+      "node_id": "N10",
+      "total_beds": 20,
+      "occupied_beds": 9,
+      "reserved_beds": 0,
+      "icu_beds_available": 6,
+      "divert_active": false,
+      "intake_rate_per_min": 0.9
+    },
+    {
+      "hospital_id": "hosp-south",
+      "name": "South General",
+      "node_id": "N18",
+      "total_beds": 16,
+      "occupied_beds": 10,
+      "reserved_beds": 0,
+      "icu_beds_available": 3,
+      "divert_active": false,
+      "intake_rate_per_min": 0.7
+    }
+  ],
+  "agents": [
+    { "agent_id": "amb-01", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N3", "speed_factor": 1.1 },
+    { "agent_id": "amb-02", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N6", "speed_factor": 1.05 },
+    { "agent_id": "amb-03", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N10", "speed_factor": 1.1 },
+    { "agent_id": "amb-04", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N18", "speed_factor": 1.0 },
+    { "agent_id": "amb-05", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N8", "speed_factor": 1.05 },
+
+    { "agent_id": "fir-01", "agent_type": "fire", "capabilities": ["fire_suppression", "hazmat"], "current_node": "N1", "speed_factor": 1.0 },
+    { "agent_id": "fir-02", "agent_type": "fire", "capabilities": ["fire_suppression", "extrication"], "current_node": "N5", "speed_factor": 1.05 },
+    { "agent_id": "fir-03", "agent_type": "fire", "capabilities": ["fire_suppression"], "current_node": "N16", "speed_factor": 0.95 },
+
+    { "agent_id": "drn-01", "agent_type": "drone", "capabilities": ["recon", "aerial_relay"], "current_node": "N1", "speed_factor": 1.25 },
+    { "agent_id": "drn-02", "agent_type": "drone", "capabilities": ["recon", "light_drop"], "current_node": "N5", "speed_factor": 1.2 },
+    { "agent_id": "drn-03", "agent_type": "drone", "capabilities": ["recon"], "current_node": "N20", "speed_factor": 1.15 },
+
+    { "agent_id": "res-01", "agent_type": "rescue_team", "capabilities": ["search_rescue", "structural", "extrication"], "current_node": "N7", "speed_factor": 1.0 },
+    { "agent_id": "res-02", "agent_type": "rescue_team", "capabilities": ["search_rescue", "extrication"], "current_node": "N19", "speed_factor": 0.95 },
+
+    { "agent_id": "pol-01", "agent_type": "police", "capabilities": ["traffic_control", "perimeter"], "current_node": "N8", "speed_factor": 1.2 },
+    { "agent_id": "pol-02", "agent_type": "police", "capabilities": ["traffic_control", "escort"], "current_node": "N14", "speed_factor": 1.15 },
+
+    { "agent_id": "sup-01", "agent_type": "supply", "capabilities": ["medical_supply", "water_power", "shelter"], "current_node": "N20", "speed_factor": 0.95 }
+  ],
+  "incidents": [
+    {
+      "incident_id": "inc-a-minor-01",
+      "node_id": "N9",
+      "created_at_s": 0,
+      "severity": 1,
+      "category": "medical_emergency",
+      "required_capabilities": { "medical": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 1,
+      "sla_deadline_s": 220,
+      "service_duration_s": 18
+    },
+    {
+      "incident_id": "inc-b-minor-02",
+      "node_id": "N12",
+      "created_at_s": 0,
+      "severity": 2,
+      "category": "fire",
+      "required_capabilities": { "fire_suppression": 1 },
+      "requires_hospital_bed": false,
+      "patient_count": 0,
+      "sla_deadline_s": 200,
+      "service_duration_s": 20
+    },
+    {
+      "incident_id": "inc-z-crit-03",
+      "node_id": "N8",
+      "created_at_s": 0,
+      "severity": 4,
+      "category": "building_collapse",
+      "required_capabilities": { "medical": 1, "fire_suppression": 1, "search_rescue": 1, "recon": 1, "traffic_control": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 4,
+      "sla_deadline_s": 90,
+      "service_duration_s": 25
+    },
+    {
+      "incident_id": "inc-z-crit-04",
+      "node_id": "N14",
+      "created_at_s": 2,
+      "severity": 4,
+      "category": "fire",
+      "required_capabilities": { "fire_suppression": 1, "hazmat": 1, "medical": 1, "recon": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 2,
+      "sla_deadline_s": 110,
+      "service_duration_s": 22
+    },
+    {
+      "incident_id": "inc-burst-05",
+      "node_id": "N11",
+      "created_at_s": 6,
+      "severity": 3,
+      "category": "road_accident",
+      "required_capabilities": { "medical": 1, "extrication": 1, "traffic_control": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 2,
+      "sla_deadline_s": 120,
+      "service_duration_s": 20
+    },
+    {
+      "incident_id": "inc-burst-06",
+      "node_id": "N2",
+      "created_at_s": 10,
+      "severity": 3,
+      "category": "medical_emergency",
+      "required_capabilities": { "medical": 1, "medical_supply": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 1,
+      "sla_deadline_s": 130,
+      "service_duration_s": 18
+    },
+    {
+      "incident_id": "inc-burst-07",
+      "node_id": "N15",
+      "created_at_s": 15,
+      "severity": 2,
+      "category": "flood_isolation",
+      "required_capabilities": { "recon": 1, "water_power": 1 },
+      "requires_hospital_bed": false,
+      "patient_count": 1,
+      "sla_deadline_s": 180,
+      "service_duration_s": 20
+    },
+    {
+      "incident_id": "inc-burst-08",
+      "node_id": "N17",
+      "created_at_s": 20,
+      "severity": 4,
+      "category": "medical_emergency",
+      "required_capabilities": { "medical": 1, "search_rescue": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 2,
+      "sla_deadline_s": 100,
+      "service_duration_s": 20
+    }
+  ],
+  "disruptions": [
+    {
+      "disruption_id": "stress-dis-01",
+      "sim_time_s": 12,
+      "type": "CONGESTION_SPIKE",
+      "payload": { "edge_id": "E24", "multiplier": 3.5 },
+      "description": "Heavy gridlock along Central Hub to Old Town."
+    },
+    {
+      "disruption_id": "stress-dis-02",
+      "sim_time_s": 18,
+      "type": "EDGE_BLOCK",
+      "payload": { "edge_id": "E6" },
+      "description": "Debris blocks Civic Square to Central Hub arterial."
+    },
+    {
+      "disruption_id": "stress-dis-03",
+      "sim_time_s": 24,
+      "type": "HOSPITAL_SURGE",
+      "payload": { "hospital_id": "hosp-north", "added_occupied_beds": 2, "divert_active": true },
+      "description": "North Medical hits capacity; divert bound ambulances."
+    },
+    {
+      "disruption_id": "stress-dis-04",
+      "sim_time_s": 30,
+      "type": "AGENT_OFFLINE",
+      "payload": { "agent_id": "amb-05" },
+      "description": "Central ambulance experiences mechanical fault; forced offline."
+    },
+    {
+      "disruption_id": "stress-dis-05",
+      "sim_time_s": 38,
+      "type": "EDGE_BLOCK",
+      "payload": { "edge_id": "E27" },
+      "description": "Secondary closure severs Market East to Power Plant corridor."
+    },
+    {
+      "disruption_id": "stress-dis-06",
+      "sim_time_s": 45,
+      "type": "HOSPITAL_SURGE",
+      "payload": { "hospital_id": "hosp-west", "added_occupied_beds": 3, "divert_active": true },
+      "description": "West Hospital enters mandatory diversion; load shifts to East Trauma & South General."
+    },
+    {
+      "disruption_id": "stress-dis-07",
+      "sim_time_s": 55,
+      "type": "NEW_INCIDENT",
+      "payload": {
+        "incident": {
+          "incident_id": "inc-stress-cascading-09",
+          "node_id": "N13",
+          "created_at_s": 55,
+          "severity": 4,
+          "category": "building_collapse",
+          "required_capabilities": { "medical": 1, "fire_suppression": 1, "recon": 1 },
+          "requires_hospital_bed": true,
+          "patient_count": 3,
+          "sla_deadline_s": 100,
+          "service_duration_s": 22
+        }
+      },
+      "description": "Cascading structural collapse inside Old Town congestion zone."
+    }
+  ]
+}

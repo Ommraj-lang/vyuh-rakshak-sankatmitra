@@ -1,0 +1,150 @@
+{
+  "scenario_id": "industrial_fire_gridlock",
+  "title": "Industrial Fire & Corridor Gridlock",
+  "description": "Major chemical warehouse fire triggers road closures, severe gridlock, and an offline fire tender. Tests auction preemption, congestion re-planning, and multi-agency fire/police/medical coordination.",
+  "default_seed": 202,
+  "max_sim_time_s": 500,
+  "tick_s": 1,
+  "drone_cruise_speed_mps": 24.0,
+  "nodes": [
+    { "node_id": "N1", "x": 12, "y": 18, "zone": "industrial", "label": "Fire HQ", "is_depot": true },
+    { "node_id": "N2", "x": 45, "y": 18, "zone": "industrial", "label": "Refinery Gate" },
+    { "node_id": "N3", "x": 80, "y": 18, "zone": "north", "label": "North Trauma", "is_hospital": true },
+    { "node_id": "N4", "x": 15, "y": 50, "zone": "industrial", "label": "Storage Yard" },
+    { "node_id": "N5", "x": 48, "y": 50, "zone": "central", "label": "Ring Interchange" },
+    { "node_id": "N6", "x": 82, "y": 50, "zone": "east", "label": "Tech Park" },
+    { "node_id": "N7", "x": 20, "y": 82, "zone": "south", "label": "Harbor Depot", "is_depot": true },
+    { "node_id": "N8", "x": 52, "y": 82, "zone": "south", "label": "Civic Hospital", "is_hospital": true },
+    { "node_id": "N9", "x": 84, "y": 80, "zone": "east", "label": "South Bypass" }
+  ],
+  "edges": [
+    { "edge_id": "E1", "from_node": "N1", "to_node": "N2", "distance_m": 580, "base_speed_mps": 13 },
+    { "edge_id": "E2", "from_node": "N2", "to_node": "N3", "distance_m": 620, "base_speed_mps": 13 },
+    { "edge_id": "E3", "from_node": "N1", "to_node": "N4", "distance_m": 560, "base_speed_mps": 12 },
+    { "edge_id": "E4", "from_node": "N2", "to_node": "N5", "distance_m": 560, "base_speed_mps": 12 },
+    { "edge_id": "E5", "from_node": "N3", "to_node": "N6", "distance_m": 580, "base_speed_mps": 12 },
+    { "edge_id": "E6", "from_node": "N4", "to_node": "N5", "distance_m": 580, "base_speed_mps": 11 },
+    { "edge_id": "E7", "from_node": "N5", "to_node": "N6", "distance_m": 580, "base_speed_mps": 12 },
+    { "edge_id": "E8", "from_node": "N4", "to_node": "N7", "distance_m": 600, "base_speed_mps": 11 },
+    { "edge_id": "E9", "from_node": "N5", "to_node": "N8", "distance_m": 590, "base_speed_mps": 12 },
+    { "edge_id": "E10", "from_node": "N6", "to_node": "N9", "distance_m": 580, "base_speed_mps": 12 },
+    { "edge_id": "E11", "from_node": "N7", "to_node": "N8", "distance_m": 600, "base_speed_mps": 12 },
+    { "edge_id": "E12", "from_node": "N8", "to_node": "N9", "distance_m": 600, "base_speed_mps": 13 }
+  ],
+  "hospitals": [
+    {
+      "hospital_id": "hosp-north-trauma",
+      "name": "North Trauma",
+      "node_id": "N3",
+      "total_beds": 14,
+      "occupied_beds": 6,
+      "reserved_beds": 0,
+      "icu_beds_available": 4,
+      "divert_active": false,
+      "intake_rate_per_min": 0.6
+    },
+    {
+      "hospital_id": "hosp-civic",
+      "name": "Civic Hospital",
+      "node_id": "N8",
+      "total_beds": 16,
+      "occupied_beds": 8,
+      "reserved_beds": 0,
+      "icu_beds_available": 3,
+      "divert_active": false,
+      "intake_rate_per_min": 0.6
+    }
+  ],
+  "agents": [
+    { "agent_id": "fir-01", "agent_type": "fire", "capabilities": ["fire_suppression", "hazmat"], "current_node": "N1", "speed_factor": 1.0 },
+    { "agent_id": "fir-02", "agent_type": "fire", "capabilities": ["fire_suppression", "extrication"], "current_node": "N7", "speed_factor": 1.05 },
+    { "agent_id": "fir-03", "agent_type": "fire", "capabilities": ["fire_suppression"], "current_node": "N6", "speed_factor": 0.95 },
+    { "agent_id": "amb-01", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N3", "speed_factor": 1.1 },
+    { "agent_id": "amb-02", "agent_type": "ambulance", "capabilities": ["medical", "patient_transport"], "current_node": "N8", "speed_factor": 1.05 },
+    { "agent_id": "pol-01", "agent_type": "police", "capabilities": ["traffic_control", "perimeter"], "current_node": "N5", "speed_factor": 1.2 },
+    { "agent_id": "drn-01", "agent_type": "drone", "capabilities": ["recon", "aerial_relay"], "current_node": "N1", "speed_factor": 1.15 },
+    { "agent_id": "res-01", "agent_type": "rescue_team", "capabilities": ["search_rescue", "extrication"], "current_node": "N7", "speed_factor": 1.0 },
+    { "agent_id": "sup-01", "agent_type": "supply", "capabilities": ["medical_supply", "shelter"], "current_node": "N8", "speed_factor": 0.9 }
+  ],
+  "incidents": [
+    {
+      "incident_id": "inc-minor-01",
+      "node_id": "N6",
+      "created_at_s": 0,
+      "severity": 1,
+      "category": "fire",
+      "required_capabilities": { "fire_suppression": 1 },
+      "requires_hospital_bed": false,
+      "patient_count": 0,
+      "sla_deadline_s": 240,
+      "service_duration_s": 25
+    },
+    {
+      "incident_id": "inc-refinery-02",
+      "node_id": "N2",
+      "created_at_s": 4,
+      "severity": 4,
+      "category": "fire",
+      "required_capabilities": { "fire_suppression": 1, "hazmat": 1, "traffic_control": 1, "recon": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 3,
+      "sla_deadline_s": 130,
+      "service_duration_s": 30
+    },
+    {
+      "incident_id": "inc-burn-03",
+      "node_id": "N4",
+      "created_at_s": 12,
+      "severity": 3,
+      "category": "medical_emergency",
+      "required_capabilities": { "medical": 1 },
+      "requires_hospital_bed": true,
+      "patient_count": 2,
+      "sla_deadline_s": 140,
+      "service_duration_s": 20
+    }
+  ],
+  "disruptions": [
+    {
+      "disruption_id": "dis-grid-01",
+      "sim_time_s": 14,
+      "type": "CONGESTION_SPIKE",
+      "payload": { "edge_id": "E4", "multiplier": 3.5 },
+      "description": "Heavy smoke and rubbernecking gridlock on Ring Interchange arterial."
+    },
+    {
+      "disruption_id": "dis-grid-02",
+      "sim_time_s": 20,
+      "type": "EDGE_BLOCK",
+      "payload": { "edge_id": "E6" },
+      "description": "Overturned tanker blocks Storage Yard to Ring Interchange."
+    },
+    {
+      "disruption_id": "dis-grid-03",
+      "sim_time_s": 26,
+      "type": "AGENT_OFFLINE",
+      "payload": { "agent_id": "fir-01" },
+      "description": "Primary hazmat tender experiences hydraulic pump fault; forced offline."
+    },
+    {
+      "disruption_id": "dis-grid-04",
+      "sim_time_s": 42,
+      "type": "NEW_INCIDENT",
+      "payload": {
+        "incident": {
+          "incident_id": "inc-secondary-04",
+          "node_id": "N5",
+          "created_at_s": 42,
+          "severity": 4,
+          "category": "road_accident",
+          "required_capabilities": { "medical": 1, "extrication": 1 },
+          "requires_hospital_bed": true,
+          "patient_count": 2,
+          "sla_deadline_s": 120,
+          "service_duration_s": 22
+        }
+      },
+      "description": "Multi-vehicle collision inside smoke plume at Ring Interchange."
+    }
+  ]
+}

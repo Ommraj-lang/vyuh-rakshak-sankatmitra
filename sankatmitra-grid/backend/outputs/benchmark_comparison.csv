@@ -1,0 +1,11 @@
+scenario_id,seed,mode,determinism_sha256,sim_duration_s,total_incidents,resolved_incidents,covered_incidents,avg_response_time_s,worst_response_time_s,time_to_first_intervention_s,coverage_pct,mission_completion_rate_pct,sla_compliance_pct,agent_utilization_pct,total_agent_idle_time_s,constraint_violations,avg_replan_latency_ms,max_replan_latency_ms,cumulative_preserved_ratio,total_reassignments,total_preemptions,hospital_diverts,hospital_overflows
+city_surge_stress,707,MODE_A,aeac4b56fa362d6146a22dd99b800ef4348fb7b8c7332ffa0dcd4281edad25c5,601.0,9,6,9,46.778,194.0,0.0,100.0,66.67,88.89,27.85,6526.0,0,1.0065,5.2463,0.9926,2,0,4,0
+city_surge_stress,707,MODE_B,686fe09f053b8db127182a384d265c8888a628c3b11c9ee2e031d6c02478c953,601.0,9,7,9,46.778,194.0,0.0,100.0,77.78,88.89,28.79,6441.0,0,0.9982,7.0077,0.9735,4,0,3,0
+collapse_drone_recon,303,MODE_A,54ecfcf3cb6eaf5cfb539aad331950020767963348f51acc78ef80530fc33fab,501.0,3,2,3,9.333,16.0,0.0,100.0,66.67,100.0,24.02,3426.0,0,0.5201,1.6114,1.0,3,0,1,0
+collapse_drone_recon,303,MODE_B,78da0696c015b0139f3f2e7dff39406b8420f677d6a1b5fd15d5059c270ca4ad,501.0,3,2,3,9.333,16.0,0.0,100.0,66.67,100.0,22.11,3512.0,0,0.5914,1.9785,0.9688,4,0,1,0
+demo_90s,42,MODE_A,7469ebf2c8b51b76450b0e2adcfb5e9e402d3668cec860b4988bcfd79325595e,91.0,3,1,3,22.0,27.0,15.0,100.0,33.33,100.0,54.71,303.0,0,0.5302,1.4833,0.9583,1,0,1,0
+demo_90s,42,MODE_B,a584092d6700ae02e731c00c25abcfbcca40595f5fd2968507d9a5a481af633c,91.0,3,1,3,22.0,27.0,15.0,100.0,33.33,100.0,54.71,303.0,0,0.8616,2.9063,0.9583,1,0,0,0
+flood_hospital_surge,101,MODE_A,0abf3495c0475fa845d99d556542887af0dde828e8d6dc9be6e78513c7749c4e,295.0,4,4,4,103.25,257.0,25.0,100.0,100.0,75.0,46.78,1256.0,0,0.3767,0.6503,1.0,2,0,0,0
+flood_hospital_surge,101,MODE_B,0bb3ffb57f123b64ef9a9024ebe83ed62b4fb1f9384e6cbc4c268ab77aae9934,295.0,4,4,4,103.25,257.0,25.0,100.0,100.0,75.0,46.78,1256.0,0,0.4771,1.2426,1.0,2,0,0,0
+industrial_fire_gridlock,202,MODE_A,06c0df420df58e5c014f64f80d6c68084ac6a91df2c6e398e138d9ac0f7e38e9,501.0,4,3,4,51.25,107.0,0.0,100.0,75.0,100.0,21.86,3152.0,0,0.3535,0.8763,0.9643,3,0,0,0
+industrial_fire_gridlock,202,MODE_B,3b38d1339157d5393ff255bcd93c8f5536f9bb97ce7b410af9f59af8c07b91a7,501.0,4,3,4,51.25,107.0,0.0,100.0,75.0,100.0,21.86,3152.0,0,0.6131,1.8107,0.9643,3,0,0,0
